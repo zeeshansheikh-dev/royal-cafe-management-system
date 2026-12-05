@@ -16,6 +16,7 @@ table reservations, customer feedback and an integrated administration dashboard
 ![Coverage](https://img.shields.io/badge/Backend%20Coverage-92%25-success?style=flat-square)
 ![Security](https://img.shields.io/badge/Security-11%20Tests%20Passed-success?style=flat-square)
 ![Version](https://img.shields.io/badge/Version-1.0.0--dev-blue?style=flat-square)
+[![Royal Cafe CI](https://github.com/zeeshansheikh-dev/royal-cafe-management-system/actions/workflows/ci.yml/badge.svg)](https://github.com/zeeshansheikh-dev/royal-cafe-management-system/actions/workflows/ci.yml)
 
 [Features](#features) |
 [Architecture](#system-architecture) |
