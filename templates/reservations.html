@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservations | Royal Cafe</title>
+    <link rel="stylesheet" href="/static/css/royal-menu.css">
+    <link rel="stylesheet" href="/static/css/royal-cart.css">
+    
+    <link rel="stylesheet" href="/static/css/royal-forms.css">
+<link rel="stylesheet" href="/static/css/royal-shared.css">
+</head>
+<body>
+
+    {% include "partials/navbar.html" %}
+
+    <header class="menu-heading">
+        <p class="eyebrow">ROYAL CAFE</p>
+        <h1>Reserve Your Table</h1>
+        <p>Make your next visit memorable.</p>
+    </header>
+
+    <main class="form-container">
+
+        <section class="cart-panel">
+            <form id="reservationForm">
+
+                <label class="checkout-field">
+                    Reservation Date
+                    <input type="date" id="date" required>
+                </label>
+
+                <label class="checkout-field">
+                    Reservation Time
+                    <input type="time" id="time" required>
+                </label>
+
+                <label class="checkout-field">
+                    Number of Guests
+                    <input type="number" id="guests"
+                           min="1" max="12" value="2" required>
+                </label>
+
+                <label class="checkout-field">
+                    Special Requests
+                    <textarea id="specialRequest"
+                              rows="4" maxlength="500"
+                              placeholder="Any special requirements?"></textarea>
+                </label>
+
+                <button type="submit" class="add-button">
+                    Reserve Table
+                </button>
+
+            </form>
+
+            <p id="reservationStatus" role="status"></p>
+        </section>
+
+        <section class="cart-panel">
+            <h2>My Reservations</h2>
+            <div id="reservationHistory"></div>
+        </section>
+
+    </main>
+
+    <script src="/static/js/api.js"></script>
+    
+    <script src="/static/js/reservations.js"></script>
+{% include "partials/footer.html" %}
+<script src="/static/js/royal-shared.js"></script>
+</body>
+</html>

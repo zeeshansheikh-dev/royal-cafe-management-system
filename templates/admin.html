@@ -1,0 +1,279 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Royal Cafe</title>
+
+    <link rel="stylesheet" href="/static/css/royal-admin.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2>Royal Cafe</h2>
+        <p class="subtitle">Management System</p>
+
+        <nav>
+            <a href="/admin" class="active">Overview</a>
+         <a href="#menuManagement">Menu Management</a>
+         <a href="#orderManagement">Order Management</a>
+         <a href="#reservationManagement">Manage Reservations</a>
+         <a href="#feedbackManagement">Customer Feedback</a>
+            <a href="#recentOrders">Recent Orders</a>
+            <a href="#recentReservations">Reservations</a>
+            <a href="/">View Website</a>
+        </nav>
+
+        <button id="logoutButton">Logout</button>
+    </aside>
+
+    <main class="dashboard">
+
+        <header class="dashboard-header">
+            <div>
+                <p class="eyebrow">ADMINISTRATION</p>
+                <h1>Business Overview</h1>
+                <p id="welcomeMessage">Royal Cafe Management</p>
+            </div>
+
+            <button id="refreshButton" class="gold-button">
+                Refresh Data
+            </button>
+        </header>
+
+        <p id="dashboardStatus" role="status">
+            Loading dashboard...
+        </p>
+
+        <section id="statistics" class="statistics-grid"></section>
+
+        <section class="dashboard-panel" id="recentOrders">
+            <h2>Recent Orders</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Total</th>
+                            <th>Payment</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="dashboard-panel" id="recentReservations">
+            <h2>Recent Reservations</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Customer</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Guests</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reservationsTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+    <section class="dashboard-panel" id="menuManagement">
+
+    <h2>Menu Management</h2>
+    <p>Add, update and remove food items.</p>
+
+    <form id="menuForm" class="admin-form">
+
+        <input type="hidden" id="menuItemId">
+
+        <label>
+            Item Name
+            <input type="text" id="itemName"
+                   maxlength="100" required>
+        </label>
+
+        <label>
+            Category
+            <input type="text" id="itemCategory"
+                   list="categoryOptions"
+                   maxlength="50" required>
+
+            <datalist id="categoryOptions">
+                <option value="coffee">
+                <option value="tea">
+                <option value="burger">
+                <option value="sandwich">
+                <option value="dessert">
+                <option value="snacks">
+                <option value="milkshake">
+                <option value="salad">
+            </datalist>
+        </label>
+
+        <label>
+            Price (INR)
+            <input type="number" id="itemPrice"
+                   min="0.01" max="99999999.99"
+                   step="0.01" required>
+        </label>
+
+        <label>
+            Description
+            <textarea id="itemDescription"
+                      rows="3" maxlength="2000"></textarea>
+        </label>
+
+        <div class="admin-actions">
+            <button type="submit" class="gold-button"
+                    id="saveMenuItem">
+                Add Menu Item
+            </button>
+
+            <button type="button" class="secondary-button"
+                    id="cancelEdit" hidden>
+                Cancel Edit
+            </button>
+        </div>
+
+    </form>
+
+    <p id="menuManagementStatus" role="status"></p>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Item</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="adminMenuTable"></tbody>
+        </table>
+    </div>
+
+</section>
+<section class="dashboard-panel" id="orderManagement">
+
+    <h2>Order Management</h2>
+    <p>View and manage customer orders.</p>
+
+    <div class="order-toolbar">
+
+        <input type="search" id="orderSearch"
+               placeholder="Search order ID...">
+
+        <select id="orderFilter">
+            <option value="all">All Orders</option>
+            <option value="pending">Pending</option>
+            <option value="confirmed">Confirmed</option>
+            <option value="preparing">Preparing</option>
+            <option value="ready">Ready</option>
+            <option value="out_for_delivery">Out for Delivery</option>
+            <option value="delivered">Delivered</option>
+            <option value="cancelled">Cancelled</option>
+        </select>
+
+        <button id="refreshOrders" class="gold-button">
+            Refresh Orders
+        </button>
+
+    </div>
+
+    <p id="orderManagementStatus" role="status"></p>
+
+    <div id="adminOrdersList"></div>
+
+</section>
+<section class="dashboard-panel" id="reservationManagement">
+
+    <h2>Reservation Management</h2>
+    <p>Manage customer table reservations.</p>
+
+    <div id="reservationStatistics"
+         class="statistics-grid"></div>
+
+    <div class="order-toolbar">
+
+        <input type="search" id="reservationSearch"
+               placeholder="Search ID or customer...">
+
+        <select id="reservationFilter">
+            <option value="all">All Reservations</option>
+            <option value="pending">Pending</option>
+            <option value="confirmed">Confirmed</option>
+            <option value="completed">Completed</option>
+            <option value="cancelled">Cancelled</option>
+        </select>
+
+        <button id="refreshReservations" class="gold-button">
+            Refresh Reservations
+        </button>
+
+    </div>
+
+    <p id="reservationManagementStatus" role="status"></p>
+
+    <div id="adminReservationsList"></div>
+
+</section>
+<section class="dashboard-panel" id="feedbackManagement">
+
+    <h2>Customer Feedback</h2>
+    <p>Monitor customer satisfaction and reviews.</p>
+
+    <div id="feedbackStatistics"
+         class="statistics-grid"></div>
+
+    <div class="rating-distribution">
+        <h3>Rating Distribution</h3>
+        <div id="ratingDistribution"></div>
+    </div>
+
+    <div class="order-toolbar">
+
+        <input type="search" id="feedbackSearch"
+               placeholder="Search customer or review...">
+
+        <select id="feedbackFilter">
+            <option value="all">All Ratings</option>
+            <option value="5">5 Stars</option>
+            <option value="4">4 Stars</option>
+            <option value="3">3 Stars</option>
+            <option value="2">2 Stars</option>
+            <option value="1">1 Star</option>
+        </select>
+
+        <button id="refreshFeedback" class="gold-button">
+            Refresh Feedback
+        </button>
+
+    </div>
+
+    <p id="feedbackManagementStatus" role="status"></p>
+
+    <div id="adminFeedbackList"></div>
+
+</section>
+</main>
+
+    <script src="/static/js/api.js"></script>
+    <script src="/static/js/admin.js"></script>
+
+<script src="/static/js/admin-menu.js"></script><script src="/static/js/admin-orders.js"></script><script src="/static/js/admin-reservations.js"></script><script src="/static/js/admin-feedback.js"></script></body>
+</html>
+
+
+
+

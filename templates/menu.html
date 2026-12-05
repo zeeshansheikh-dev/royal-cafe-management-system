@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Our Menu | Royal Cafe</title>
+    <link rel="stylesheet" href="/static/css/royal-menu.css">
+    
+<link rel="stylesheet" href="/static/css/royal-shared.css">
+</head>
+<body>
+
+    {% include "partials/navbar.html" %}
+
+    <header class="menu-heading">
+        <p class="eyebrow">ROYAL CAFE</p>
+        <h1>Explore Our Menu</h1>
+        <p>Fresh flavours. Exceptional taste.</p>
+    </header>
+
+    <main class="menu-container">
+
+        <input type="search"
+               id="menuSearch"
+               placeholder="Search our menu..."
+               aria-label="Search menu">
+
+        <div id="categoryFilters"></div>
+
+        <p id="menuStatus" role="status">
+            Loading menu...
+        </p>
+
+        <div id="menuGrid"></div>
+
+    </main>
+
+    <div id="toast" role="status"></div>
+
+    
+
+    <script src="/static/js/api.js"></script>
+    
+    <script src="/static/js/menu.js"></script>
+<script src="/static/js/menu-images.js"></script>{% include "partials/footer.html" %}
+<script src="/static/js/royal-shared.js"></script>
+</body>
+</html>
+

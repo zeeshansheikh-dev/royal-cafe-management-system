@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Us | Royal Cafe</title>
+
+    <link rel="stylesheet" href="/static/css/royal-menu.css">
+    
+    <link rel="stylesheet" href="/static/css/royal-home.css">
+    <link rel="stylesheet" href="/static/css/royal-info.css">
+<link rel="stylesheet" href="/static/css/royal-shared.css">
+</head>
+<body>
+
+    {% include "partials/navbar.html" %}
+
+    <header class="info-hero">
+
+        <p class="home-eyebrow">GET IN TOUCH</p>
+
+        <h1>We'd Love to Hear From You.</h1>
+
+        <p>
+            Reservations, order assistance and customer feedback.
+        </p>
+
+    </header>
+
+    <main>
+
+        <section class="home-section">
+
+            <p class="home-eyebrow">CUSTOMER SERVICES</p>
+
+            <h2>How Can We Help You?</h2>
+
+            <div class="service-grid">
+
+                <article class="service-card">
+
+                    <span class="experience-icon">&#128197;</span>
+
+                    <h3>Table Reservations</h3>
+
+                    <p>
+                        Plan your next visit and book a table
+                        through our reservation system.
+                    </p>
+
+                    <a href="/reservations" class="home-button">
+                        Book a Table
+                    </a>
+
+                </article>
+
+                <article class="service-card">
+
+                    <span class="experience-icon">&#9733;</span>
+
+                    <h3>Customer Feedback</h3>
+
+                    <p>
+                        Tell us about your experience and
+                        help us improve our services.
+                    </p>
+
+                    <a href="/feedback" class="home-button">
+                        Share Feedback
+                    </a>
+
+                </article>
+
+                <article class="service-card">
+
+                    <span class="experience-icon">&#128230;</span>
+
+                    <h3>Order Assistance</h3>
+
+                    <p>
+                        View previous orders and track
+                        the progress of your current order.
+                    </p>
+
+                    <a href="/orders" class="home-button">
+                        My Orders
+                    </a>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <section class="home-section experience-section">
+
+            <p class="home-eyebrow">NEED HELP?</p>
+
+            <h2>Frequently Asked Questions</h2>
+
+            <div class="faq-container">
+
+                <details>
+                    <summary>How do I place an order?</summary>
+                    <p>
+                        Browse our menu, add items to your cart,
+                        sign in and complete the checkout process.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>How can I reserve a table?</summary>
+                    <p>
+                        Sign in and visit the Reservations page.
+                        Select your preferred date, time and
+                        number of guests.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>How do I track my order?</summary>
+                    <p>
+                        Visit My Orders after signing in.
+                        Refresh the page to view the latest
+                        order status.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>Can I cancel my reservation?</summary>
+                    <p>
+                        Pending and confirmed reservations
+                        can be cancelled from your reservation
+                        history.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>What payment methods are available?</summary>
+                    <p>
+                        This demonstration supports cash on
+                        delivery and simulated UPI selection.
+                        No real online payments are processed.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>How can I submit feedback?</summary>
+                    <p>
+                        Sign in, visit the Feedback page,
+                        select a star rating and submit your review.
+                    </p>
+                </details>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    
+
+    <script src="/static/js/api.js"></script>
+    
+
+{% include "partials/footer.html" %}
+<script src="/static/js/royal-shared.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+.form-container {
+    max-width: 750px;
+    margin: 0 auto 70px;
+    padding: 20px;
+    display: grid;
+    gap: 25px;
+}
+
+.checkout-field input {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin-top: 10px;
+    background: #191919;
+    color: white;
+    border: 1px solid #555;
+    border-radius: 6px;
+    font-size: 16px;
+    color-scheme: dark;
+}
+
+.history-card {
+    padding: 18px;
+    margin: 15px 0;
+    background: #191919;
+    border: 1px solid #444;
+    border-radius: 8px;
+}
+
+.history-card p {
+    color: #bcbcbc;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.status-label {
+    color: #d4af37;
+    text-transform: capitalize;
+    font-weight: bold;
+}
+
+.rating-stars {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.rating-stars button {
+    background: transparent;
+    border: none;
+    color: #777;
+    font-size: 36px;
+    cursor: pointer;
+}
+
+.rating-stars button.selected {
+    color: #d4af37;
+}

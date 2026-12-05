@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart | Royal Cafe</title>
+    <link rel="stylesheet" href="/static/css/royal-menu.css">
+    
+    <link rel="stylesheet" href="/static/css/royal-cart.css">
+<link rel="stylesheet" href="/static/css/royal-shared.css">
+</head>
+<body>
+    {% include "partials/navbar.html" %}
+
+    <header class="menu-heading">
+        <h1>Your Shopping Cart</h1>
+        <p>Review your favourite items</p>
+    </header>
+
+    <main class="cart-layout">
+        <section class="cart-panel">
+            <p id="cartStatus" role="status">Loading cart...</p>
+            <div id="cartItems"></div>
+            <a class="gold-link" href="/menu">Continue Shopping</a>
+        </section>
+
+        <aside class="cart-panel">
+            <h2>Order Summary</h2>
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <span id="subtotal">Rs. 0.00</span>
+            </div>
+            <div class="summary-row">
+                <span>Delivery</span>
+                <span>Free</span>
+            </div>
+            <hr>
+            <div class="summary-row total">
+                <span>Total</span>
+                <span id="grandTotal">Rs. 0.00</span>
+            </div>
+            <button id="checkoutButton" class="add-button" disabled>
+                Proceed to Checkout
+            </button>
+        </aside>
+    </main>
+
+    <script src="/static/js/api.js"></script>
+    
+    <script src="/static/js/cart.js"></script>
+{% include "partials/footer.html" %}
+<script src="/static/js/royal-shared.js"></script>
+</body>
+</html>

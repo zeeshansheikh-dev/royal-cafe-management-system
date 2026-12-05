@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders | Royal Cafe</title>
+
+    <link rel="stylesheet" href="/static/css/royal-menu.css">
+    <link rel="stylesheet" href="/static/css/royal-cart.css">
+    
+    <link rel="stylesheet" href="/static/css/royal-orders.css">
+<link rel="stylesheet" href="/static/css/royal-shared.css">
+</head>
+<body>
+
+    {% include "partials/navbar.html" %}
+
+    <header class="menu-heading">
+        <p class="eyebrow">ROYAL CAFE</p>
+        <h1>My Orders</h1>
+        <p>View your order history and track your deliveries.</p>
+    </header>
+
+    <main class="orders-container">
+
+        <div class="orders-toolbar">
+
+            <select id="customerOrderFilter">
+                <option value="all">All Orders</option>
+                <option value="active">Active Orders</option>
+                <option value="delivered">Delivered</option>
+                <option value="cancelled">Cancelled</option>
+            </select>
+
+            <button id="refreshCustomerOrders"
+                    class="add-button">
+                Refresh Orders
+            </button>
+
+        </div>
+
+        <p id="customerOrdersStatus" role="status"></p>
+
+        <section id="customerOrdersList"></section>
+
+    </main>
+
+    <script src="/static/js/api.js"></script>
+    
+    <script src="/static/js/customer-orders.js"></script>
+
+{% include "partials/footer.html" %}
+<script src="/static/js/royal-shared.js"></script>
+</body>
+</html>

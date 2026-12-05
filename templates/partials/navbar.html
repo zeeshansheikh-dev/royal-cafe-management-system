@@ -1,0 +1,77 @@
+﻿<nav class="royal-navbar">
+
+    <a href="/" class="royal-brand">
+        ROYAL CAFE
+    </a>
+
+    <button id="mobileNavToggle"
+            class="mobile-nav-toggle"
+            aria-label="Toggle navigation"
+            aria-expanded="false"
+            aria-controls="royalNavLinks">
+        &#9776;
+    </button>
+
+    <div class="royal-nav-links" id="royalNavLinks">
+
+        <a href="/" class="{{ 'active' if request.path == '/' else '' }}">
+            Home
+        </a>
+
+        <a href="/menu" class="{{ 'active' if request.path == '/menu' else '' }}">
+            Menu
+        </a>
+
+        <a href="/about" class="{{ 'active' if request.path == '/about' else '' }}">
+            About
+        </a>
+
+        <a href="/contact" class="{{ 'active' if request.path == '/contact' else '' }}">
+            Contact
+        </a>
+
+        {% if current_user.is_authenticated %}
+
+            {% if current_user.role == 'admin' %}
+
+                <a href="/admin">Dashboard</a>
+
+            {% else %}
+
+                <a href="/cart">
+                    Cart (<span id="cartCount">0</span>)
+                </a>
+
+                <a href="/orders">My Orders</a>
+
+                <a href="/reservations">Reservations</a>
+
+                <a href="/feedback">Feedback</a>
+
+            {% endif %}
+
+            <span class="nav-username">
+                {{ current_user.name }}
+            </span>
+
+            <button id="universalLogout" class="nav-gold-button">
+                Logout
+            </button>
+
+        {% else %}
+
+            <a href="/cart">
+                Cart (<span id="cartCount">0</span>)
+            </a>
+
+            <a href="/login">Login</a>
+
+            <a href="/signup" class="nav-gold-button">
+                Sign Up
+            </a>
+
+        {% endif %}
+
+    </div>
+
+</nav>

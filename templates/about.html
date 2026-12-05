@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Us | Royal Cafe</title>
+
+    <link rel="stylesheet" href="/static/css/royal-menu.css">
+    
+    <link rel="stylesheet" href="/static/css/royal-home.css">
+    <link rel="stylesheet" href="/static/css/royal-info.css">
+<link rel="stylesheet" href="/static/css/royal-shared.css">
+</head>
+<body>
+
+    {% include "partials/navbar.html" %}
+
+    <header class="info-hero">
+
+        <p class="home-eyebrow">THE ROYAL STORY</p>
+
+        <h1>More Than Just Coffee.</h1>
+
+        <p>
+            A passion for great food, handcrafted coffee
+            and unforgettable experiences.
+        </p>
+
+    </header>
+
+    <main>
+
+        <section class="info-container story-layout">
+
+            <img class="story-image"
+                 src="/static/images/cafe-hero.webp"
+                 alt="Royal Cafe interior"
+                 loading="lazy">
+
+            <div class="story-content">
+
+                <p class="home-eyebrow">WHO WE ARE</p>
+
+                <h2>Welcome to Royal Cafe</h2>
+
+                <p>
+                    Royal Cafe brings together the warmth of a
+                    traditional cafe and the elegance of a modern
+                    dining experience.
+                </p>
+
+                <p>
+                    From aromatic coffee and refreshing beverages
+                    to delicious burgers, sandwiches and desserts,
+                    our menu is designed for every occasion.
+                </p>
+
+                <p>
+                    Explore our menu, place an order online,
+                    reserve a table or share your experience
+                    through our digital cafe platform.
+                </p>
+
+                <a href="/menu" class="home-button">
+                    Discover Our Menu
+                </a>
+
+            </div>
+
+        </section>
+
+        <section class="home-section experience-section">
+
+            <p class="home-eyebrow">WHAT WE BELIEVE IN</p>
+
+            <h2>Our Philosophy</h2>
+
+            <div class="experience-grid">
+
+                <article class="experience-card">
+                    <span class="experience-icon">&#9749;</span>
+                    <h3>Quality</h3>
+                    <p>
+                        Carefully selected ingredients and
+                        attention to every detail.
+                    </p>
+                </article>
+
+                <article class="experience-card">
+                    <span class="experience-icon">&#9825;</span>
+                    <h3>Hospitality</h3>
+                    <p>
+                        A welcoming experience that makes
+                        every customer feel valued.
+                    </p>
+                </article>
+
+                <article class="experience-card">
+                    <span class="experience-icon">&#10024;</span>
+                    <h3>Experience</h3>
+                    <p>
+                        Bringing together exceptional taste
+                        and convenient digital services.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <section class="home-section reservation-banner">
+
+            <p class="home-eyebrow">JOIN US</p>
+
+            <h2>Your Next Favourite Moment Awaits</h2>
+
+            <p class="section-description">
+                Discover something delicious at Royal Cafe.
+            </p>
+
+            <a href="/reservations" class="home-button">
+                Reserve a Table
+            </a>
+
+        </section>
+
+    </main>
+
+    
+
+    <script src="/static/js/api.js"></script>
+    
+
+{% include "partials/footer.html" %}
+<script src="/static/js/royal-shared.js"></script>
+</body>
+</html>

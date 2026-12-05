@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Royal Cafe</title>
+    <link rel="stylesheet" href="/static/css/royal-menu.css">
+    <link rel="stylesheet" href="/static/css/royal-cart.css">
+    
+<link rel="stylesheet" href="/static/css/royal-shared.css">
+</head>
+<body>
+    {% include "partials/navbar.html" %}
+
+    <header class="menu-heading">
+        <h1>Checkout</h1>
+        <p>Complete your Royal Cafe order</p>
+    </header>
+
+    <main class="cart-layout">
+        <section class="cart-panel">
+            <h2>Delivery Details</h2>
+
+            <form id="checkoutForm">
+                <label class="checkout-field">
+                    Delivery Address
+                    <textarea id="address" required
+                        minlength="10" maxlength="500"
+                        rows="5"></textarea>
+                </label>
+
+                <label class="checkout-field">
+                    Payment Method
+                    <select id="payment">
+                        <option value="COD">Cash on Delivery</option>
+                        <option value="UPI">UPI (Demo Only)</option>
+                    </select>
+                </label>
+
+                <button id="placeOrder" class="add-button"
+                        type="submit" disabled>
+                    Place Order
+                </button>
+            </form>
+
+            <p id="checkoutStatus" role="status"></p>
+        </section>
+
+        <aside class="cart-panel">
+            <h2>Order Summary</h2>
+            <div id="checkoutItems"></div>
+            <hr>
+            <div class="summary-row total">
+                <span>Total</span>
+                <span id="checkoutTotal">Rs. 0.00</span>
+            </div>
+        </aside>
+    </main>
+
+    <script src="/static/js/api.js"></script>
+    
+    <script src="/static/js/checkout.js"></script>
+{% include "partials/footer.html" %}
+<script src="/static/js/royal-shared.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback | Royal Cafe</title>
+    <link rel="stylesheet" href="/static/css/royal-menu.css">
+    <link rel="stylesheet" href="/static/css/royal-cart.css">
+    
+    <link rel="stylesheet" href="/static/css/royal-forms.css">
+<link rel="stylesheet" href="/static/css/royal-shared.css">
+</head>
+<body>
+
+    {% include "partials/navbar.html" %}
+
+    <header class="menu-heading">
+        <h1>Share Your Experience</h1>
+        <p>Your feedback helps us improve.</p>
+    </header>
+
+    <main class="form-container">
+
+        <section class="cart-panel">
+            <form id="feedbackForm">
+
+                <h2>Rate your experience</h2>
+
+                <div id="ratingStars" class="rating-stars"></div>
+                <p id="ratingLabel">Select a rating</p>
+
+                <label class="checkout-field">
+                    Your Feedback
+                    <textarea id="message" rows="5"
+                        minlength="5" maxlength="1000"
+                        required></textarea>
+                </label>
+
+                <button type="submit" class="add-button">
+                    Submit Feedback
+                </button>
+
+            </form>
+
+            <p id="feedbackStatus" role="status"></p>
+        </section>
+
+        <section class="cart-panel">
+            <h2>My Feedback</h2>
+            <div id="feedbackHistory"></div>
+        </section>
+
+    </main>
+
+    <script src="/static/js/api.js"></script>
+    
+    <script src="/static/js/feedback.js"></script>
+{% include "partials/footer.html" %}
+<script src="/static/js/royal-shared.js"></script>
+</body>
+</html>

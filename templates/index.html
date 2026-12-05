@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Explore Royal Cafe's menu, order delicious food and reserve your table.">
+
+    <title>Royal Cafe | Experience the Royal Difference</title>
+
+    <link rel="stylesheet" href="/static/css/royal-menu.css">
+    
+    <link rel="stylesheet" href="/static/css/royal-home.css">
+<link rel="stylesheet" href="/static/css/royal-shared.css">
+</head>
+
+<body>
+
+    {% include "partials/navbar.html" %}
+
+    <header class="home-hero">
+
+        <div class="hero-content">
+
+            <p class="home-eyebrow">
+                EXCEPTIONAL TASTE. UNFORGETTABLE MOMENTS.
+            </p>
+
+            <h1>Experience the<br>Royal Difference.</h1>
+
+            <p class="hero-description">
+                Handcrafted coffee, delicious food and
+                a welcoming atmosphere. Every visit is
+                a moment worth remembering.
+            </p>
+
+            <div class="hero-actions">
+                <a href="/menu" class="home-button">
+                    Explore Menu
+                </a>
+
+                <a href="/reservations" class="home-button-outline">
+                    Reserve a Table
+                </a>
+            </div>
+
+        </div>
+
+    </header>
+
+    <main>
+
+        <section class="home-section">
+
+            <p class="home-eyebrow">CUSTOMER FAVOURITES</p>
+
+            <h2>Our Signature Favourites</h2>
+
+            <p class="section-description">
+                Discover some of our finest creations.
+            </p>
+
+            <p id="featuredStatus" role="status"></p>
+
+            <div id="featuredMenu" class="featured-grid"></div>
+
+            <a href="/menu" class="home-button-outline">
+                View Full Menu
+            </a>
+
+        </section>
+
+        <section class="home-section experience-section">
+
+            <p class="home-eyebrow">THE ROYAL EXPERIENCE</p>
+
+            <h2>More Than Just a Cafe</h2>
+
+            <div class="experience-grid">
+
+                <article class="experience-card">
+                    <span class="experience-icon">&#9749;</span>
+                    <h3>Premium Coffee</h3>
+                    <p>Enjoy aromatic coffee crafted with care.</p>
+                </article>
+
+                <article class="experience-card">
+                    <span class="experience-icon">&#127869;</span>
+                    <h3>Freshly Prepared</h3>
+                    <p>Delicious food prepared for every occasion.</p>
+                </article>
+
+                <article class="experience-card">
+                    <span class="experience-icon">&#10024;</span>
+                    <h3>Elegant Ambience</h3>
+                    <p>A welcoming space to relax and reconnect.</p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <section class="home-section reservation-banner">
+
+            <p class="home-eyebrow">YOUR TABLE AWAITS</p>
+
+            <h2>Make Your Next Moment Special</h2>
+
+            <p class="section-description">
+                Whether it is a casual coffee or a special
+                occasion, reserve your table with ease.
+            </p>
+
+            <a href="/reservations" class="home-button">
+                Book a Table
+            </a>
+
+        </section>
+
+    </main>
+
+    
+
+    <script src="/static/js/api.js"></script>
+    
+    <script src="/static/js/home.js"></script>
+
+{% include "partials/footer.html" %}
+<script src="/static/js/royal-shared.js"></script>
+</body>
+</html>
